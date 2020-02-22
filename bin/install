@@ -21,7 +21,7 @@ install_ripgrep() {
   echo "Downloading rg from ${download_url}"
   curl -sSL "$download_url" -o "${install_path}/ripgrep.tar.gz"
   tar xzf "${install_path}/ripgrep.tar.gz" -C "${install_path}"
-  mv "${install_path}/ripgrep-v${version}-$(get_arch)-$(get_platform)"/* "${install_path}"
+  mv "${install_path}/ripgrep-${version}-$(get_arch)-$(get_platform)"/* "${install_path}"
   mv "${install_path}/rg" "${bin_path}"
   chmod +x "$bin_path"
   rm -rf "${install_path}/rg.tar.gz" "${install_path}"/ripgrep-*
