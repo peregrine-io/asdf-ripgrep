@@ -1,4 +1,4 @@
-# bat asdf Plugin
+# ripgrep asdf Plugin
 
 ![Build Status](https://gitlab.com/wt0f/asdf-ripgrep/badges/master/pipeline.svg)
 
