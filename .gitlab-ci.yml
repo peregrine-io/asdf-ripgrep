@@ -1,0 +1,13 @@
+image: debian:10
+
+asdf-plugin-test:
+  stage: test
+  before_script:
+    - apt update && apt install -y git curl bsdmainutils file
+    - git clone https://github.com/asdf-vm/asdf.git
+    - . asdf/asdf.sh
+
+  script:
+    - asdf plugin-add ripgrep https://gitlab.com/wt0f/asdf-ripgrep.git
+    - asdf list-all ripgrep
+    - asdf plugin test ripgrep https://gitlab.com/wt0f/asdf-ripgrep.git 'rg --version' || exit 1
