@@ -1,6 +1,6 @@
 # bat asdf Plugin
 
-![Build Status](https://gitlab.com/wt0f/asdf-bat/badges/master/pipeline.svg)
+![Build Status](https://gitlab.com/wt0f/asdf-ripgrep/badges/master/pipeline.svg)
 
 This is the plugin repo for [asdf-vm/asdf](https://github.com/asdf-vm/asdf.git)
 to manage [BurntSushi/ripgrep](https://github.com/BurntSushi/ripgrep.git).
