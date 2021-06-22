@@ -13,7 +13,7 @@ install_ripgrep() {
   local version=$2
   local install_path=$3
   local bin_install_path="$install_path/bin"
-  local download_url="$(get_download_url $version)"
+  download_url="$(get_download_url "$version")"
 
   mkdir -p "${bin_install_path}"
 
@@ -29,7 +29,7 @@ install_ripgrep() {
 
 get_arch() {
   arch=$(uname -m | tr '[:upper:]' '[:lower:]')
-  local platform="$(get_platform)"
+  platform="$(get_platform)"
   case ${arch} in
   arm64)
     if [ $platform = "apple-darwin" ]; then
@@ -40,7 +40,7 @@ get_arch() {
     ;;
   esac
 
-  echo ${arch}
+  echo "${arch}"
 }
 
 get_platform() {
@@ -57,14 +57,14 @@ get_platform() {
     ;;
   esac
 
-  echo ${plat}
+  echo "${plat}"
 }
 
 get_download_url() {
   local version="$1"
-  local arch="$(get_arch)"
-  local platform="$(get_platform)"
+  arch="$(get_arch)"
+  platform="$(get_platform)"
   echo "https://github.com/BurntSushi/ripgrep/releases/download/${version}/ripgrep-${version}-${arch}-${platform}.tar.gz"
 }
 
-install_ripgrep $ASDF_INSTALL_TYPE $ASDF_INSTALL_VERSION $ASDF_INSTALL_PATH
+install_ripgrep "$ASDF_INSTALL_TYPE" "$ASDF_INSTALL_VERSION" "$ASDF_INSTALL_PATH"
