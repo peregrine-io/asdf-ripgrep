@@ -1,6 +1,7 @@
 image: debian:10
 
 stages:
+  - lint
   - test
   - notify
 
