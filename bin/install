@@ -21,50 +21,50 @@ install_ripgrep() {
   echo "Downloading rg from ${download_url}"
   curl -sSL "$download_url" -o "${install_path}/ripgrep.tar.gz"
   tar xzf "${install_path}/ripgrep.tar.gz" -C "${install_path}"
-  mv "${install_path}/ripgrep-${version}-$(get_arch)-$(get_platform)"/* "${install_path}"
+  mv "${install_path}/ripgrep-${version}-$(get_release_nugget)"/* "${install_path}"
   mv "${install_path}/rg" "${bin_path}"
   chmod +x "$bin_path"
   rm -rf "${install_path}/rg.tar.gz" "${install_path}"/ripgrep-*
 }
 
 get_arch() {
-  local arch; arch=$(uname -m | tr '[:upper:]' '[:lower:]')
-  local platform; platform="$(get_platform)"
-  case ${arch} in
-  arm64)
-    if [ "$platform" = "apple-darwin" ]; then
-      arch='x86_64'
-    else
-      arch='aarch64'
-    fi
-    ;;
-  esac
-
-  echo "${arch}"
+  uname -m | tr '[:upper:]' '[:lower:]'
 }
 
 get_platform() {
-  local plat; plat=$(uname | tr '[:upper:]' '[:lower:]')
-  case ${plat} in
-  darwin)
-    plat='apple-darwin'
+  uname | tr '[:upper:]' '[:lower:]'
+}
+
+get_release_nugget() {
+  local nugget
+
+  case $(get_arch)-$(get_platform) in
+  arm64-darwin)
+    nugget='x86_64-apple-darwin'
     ;;
-  linux)
-    plat='unknown-linux-musl'
+  arm7-linux)
+    nugget='arm-unknown-linux-gnueabihf'
     ;;
-  windows)
-    plat='pc-windows=msvc'
+  x86_64-linux)
+    nugget='x86_64-unknown-linux-musl'
+    ;;
+  i[3456]86-linux)
+    nugget='i686-unknown-linux-musl'
+    ;;
+  x86_64-windows)
+    nugget='x86_64-pc-windows-msvc'
+    ;;
+  i[3456]-windows)
+    nugget='i686-pc-windows-msvc'
     ;;
   esac
 
-  echo "${plat}"
+  echo ${nugget}
 }
 
 get_download_url() {
   local version="$1"
-  local arch; arch="$(get_arch)"
-  local platform; platform="$(get_platform)"
-  echo "https://github.com/BurntSushi/ripgrep/releases/download/${version}/ripgrep-${version}-${arch}-${platform}.tar.gz"
+  echo "https://github.com/BurntSushi/ripgrep/releases/download/${version}/ripgrep-${version}-$(get_release_nugget).tar.gz"
 }
 
 install_ripgrep "$ASDF_INSTALL_TYPE" "$ASDF_INSTALL_VERSION" "$ASDF_INSTALL_PATH"
